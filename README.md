@@ -24,7 +24,7 @@ It works from DESI's public single-exposure spectra. Any position in [`data/gala
 
 ## How they were found
 
-We searched about 3.3 million sky-fiber spectra for emission lines. A line enters the list if
+We searched about 3.3 million sky-fiber spectra for emission lines. That is not every sky fiber in the release: a file needs at least 15 sky fibers to measure its noise, and 2,672 files (18,896 sky fibers, about 0.5%) had fewer and were skipped. Another 876 very small files were not read. Fibers flagged as bad, and the commissioning and special programs, were not searched either. A line enters the list if
 
 1. it stands at least 6 times above the noise, which is measured in each file from the sky fibers themselves;
 2. in the raw detector image it follows the light profile of its fiber, as real light does and most cosmic rays do not;
@@ -84,6 +84,10 @@ Galaxies with [O III]/[O II] far above the usual are studied as nearby counterpa
 ## What is and is not new
 
 **Finding galaxies in DESI's sky fibers was done first by Brian Jordan**, whose [23 emission-line galaxies](https://doi.org/10.5281/zenodo.25664825) (December 2026) come from sky fibers observed more than once. We learned of that work after our search of the main survey and before our search of the survey-validation data. The search found all 23. Three of them (EFM2-005, EFM3-008 and EFM3-009) are not in this list because they failed one of the stricter checks above. That says more about our checks than about those galaxies. The column `in_jordan_2026` marks the other 20. The brightness correction described in [`data/README.md`](data/README.md) also follows a problem he pointed out.
+
+The idea is older than DESI. In 2016, [Shu et al.](https://arxiv.org/abs/1604.01842) ran their search for distant Lyα emitters on the blank-sky fibers of the BOSS survey as a comparison sample and reported "nine emission-line detections in the BOSS blank sky fibers". They did not publish a list of them.
+
+DESI itself advises care here. The [DR1 paper](https://arxiv.org/abs/2503.14745) (Appendix E) notes that DESI's automatic redshift fits are overconfident for sky fibers and says: "Users should be especially cautious in any search for serendipitous targets in nominally blank sky fibers." This list does not use those automatic redshifts. Every redshift here comes from at least two emission lines that we measured ourselves, with the checks described above.
 
 Large surveys without preselected targets, such as [HETDEX](https://arxiv.org/abs/2606.04208), find far more galaxies of this kind by design. Galaxies hidden behind other DESI targets have been searched for too, for example [distant Lyα emitters](https://arxiv.org/abs/2605.12503).
 
