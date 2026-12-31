@@ -88,7 +88,7 @@ Galaxies with [O III]/[O II] far above the usual are studied as nearby counterpa
 | | Number | Redshift | Why it is believed |
 |---|---|---|---|
 | Faint [O III] galaxies | 378 | 0.16 to 0.95 | The other lines are stronger where one redshift puts them than at 299 of 300 shifted wavelengths, but their combined weight is below what the main list requires |
-| [O II] galaxies | 62 | 0.98 to 1.58 | The line is a resolved [O II] doublet, at wavelengths where [O III] has left DESI's range. The main list has one galaxy beyond redshift 1 |
+| [O II] galaxies | 62 | 0.98 to 1.58 | The line is a resolved [O II] doublet, at wavelengths where [O III] has left DESI's range. The main list has three galaxies beyond redshift 1 |
 
 Three checks that do not depend on how they were chosen:
 
