@@ -81,6 +81,25 @@ Most of these galaxies are alike: small, with narrow lines that DESI does not re
 
 Galaxies with [O III]/[O II] far above the usual are studied as nearby counterparts of the first galaxies. The column `high_ionization` marks 44 of them: the ratio is above 4 even when [O II] is raised by twice its error, and in 35 of the 44 [O II] is not detected at all. Added together, their spectra show the faint [O III] 4364 line at 5 times the noise. That line measures the gas temperature, about 17,000 K (15,000 to 20,000), and with it the oxygen abundance: 12 + log(O/H) = 7.74 (7.61 to 7.91), about a ninth of the Sun's. No correction for dust was made. Neither He II 4687 nor [Ne V] 3427, which need harder radiation than young stars usually give, appears in these 44 or in any other galaxy of the list.
 
+## A second, less certain list
+
+`data/probable.csv` holds 440 more galaxies that did not meet the standard above. They come from detections with one clear line, most of which are noise left by the sky subtraction: the same search on spectra turned upside down finds a similar number at most wavelengths. Two kinds can still be given a redshift.
+
+| | Number | Redshift | Why it is believed |
+|---|---|---|---|
+| Faint [O III] galaxies | 378 | 0.16 to 0.95 | The other lines are stronger where one redshift puts them than at 299 of 300 shifted wavelengths, but their combined weight is below what the main list requires |
+| [O II] galaxies | 62 | 0.98 to 1.58 | The line is a resolved [O II] doublet, at wavelengths where [O III] has left DESI's range. The main list has one galaxy beyond redshift 1 |
+
+Three checks that do not depend on how they were chosen:
+
+- DESI's own galaxies cluster around them at the listed redshifts: 3.4 times (2.7 to 4.2) as many neighbors as at shifted redshifts for the first kind and 7.8 times (5.0 to 11.8) for the second. The main list gives 4.2.
+- Lines that played no part in the selection appear when each kind is added together: [Ne III] at 10.6 and Hδ at 6.6 times the noise in the first, [Ne III] at 7.3 and Hγ at 5.5 in the second.
+- Eighteen candidates turned out to be galaxies of the main list seen again in another fiber or program. All 18 had the same redshift. They are not repeated in this table.
+
+**How many are wrong.** For the [O III] kind, between 3% and 15%. Chance alone predicts about 13 of the 406 candidates; the [O III] 4960/5008 ratio of the sum, 0.287 ± 0.006 where atomic physics gives 0.336, suggests more. For the [O II] kind it has not been measured; a rough estimate from how often noise imitates a doublet is up to a third. Use the main list where a single wrong redshift matters.
+
+They passed the same single-exposure tests as the main list, and the same brightness correction is applied. 361 of the 440 have no Legacy Surveys source within 1.5 arcsec. They have not been compared with Euclid or other catalogs, and their individual spectra have not been inspected. `check_galaxy.py` works on them too.
+
 ## What is and is not new
 
 **Finding galaxies in DESI's sky fibers was done first by Brian Jordan**, whose [23 emission-line galaxies](https://doi.org/10.5281/zenodo.25664825) (December 2026) come from sky fibers observed more than once. We learned of that work after our search of the main survey and before our search of the survey-validation data. The search found all 23. Three of them (EFM2-005, EFM3-008 and EFM3-009) are not in this list because they failed one of the stricter checks above. That says more about our checks than about those galaxies. The column `in_jordan_2026` marks the other 20. The brightness correction described in [`data/README.md`](data/README.md) also follows a problem he pointed out.
@@ -98,11 +117,13 @@ What this list adds is size and range: more sky fibers, including those observed
 | | |
 |---|---|
 | `data/galaxies.csv` | One row per galaxy |
+| `data/probable.csv` | The second, less certain list |
 | `data/README.md` | What every column means |
 | `check_galaxy.py` | Check a galaxy against DESI's public files |
 
 ## Changes
 
+- **1.3, 31 December 2026.** Added `data/probable.csv`, 440 galaxies with weaker evidence, and the section describing it. The main list is unchanged.
 - **1.2, 31 December 2026.** Added the columns `oiii_oii_lower_limit` and `high_ionization`, and the paragraph on those galaxies. No entries added or removed.
 - **1.1, 31 December 2026.** Two entries removed (131.453699 +14.647475 and 61.324867 −9.073477, listed at redshift 0.03). On inspection their spectra show broad features in one of DESI's three cameras only, not emission lines. One more is marked doubtful in the `note` column. The 1% estimate above does not cover errors of this kind, and a few more may remain. Added: line fluxes, line widths, star-formation rates, and the comparison with Euclid and other catalogs.
 - **1.0, 31 December 2026.** First release, 1,177 entries.

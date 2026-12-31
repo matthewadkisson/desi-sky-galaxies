@@ -41,3 +41,16 @@ From 1,447 galaxies that passed the line and raw-image checks: 207 from the back
 ## License
 
 This table is under the [MITNC-1.1 license](../LICENSE) (`LicenseRef-MITNC-1.1`). It was measured from DESI Data Release 1, which is CC BY 4.0; see the main README for the credit it asks for.
+
+# Columns of probable.csv
+
+The second, less certain list (see the main README). Columns with the same name as in `galaxies.csv` mean the same. The others:
+
+| Column | Meaning |
+|---|---|
+| `main_line` | `OIII5007`: a faint [O III] 5008 line whose companions support the redshift. `OII`: a resolved [O II] doublet beyond 7310 Å |
+| `companion_p_value` | For `OIII5007` rows: the share of 300 shifted wavelengths at which the companion lines look as good as at the true ones, counting the true one (so 0.0033 is the smallest possible value). Rows up to 0.0066 are kept |
+| `oii_doublet_statistic` | χ² of a single line minus χ² of an [O II] doublet fitted to the main line. Above 12 for the `OII` rows; negative for a single narrow line |
+| `legacy_dr10_covered` | `no` where the position lies outside the Legacy Surveys imaging |
+
+The line fluxes, star-formation rates and other measurements of `galaxies.csv` are not given for this list.

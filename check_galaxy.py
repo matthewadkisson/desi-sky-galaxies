@@ -92,7 +92,7 @@ def main():
     p.add_argument("--shift", type=float, default=0.0, help="look this many Angstrom off the expected wavelengths")
     p.add_argument("--exposures", type=int, default=6, help="use at most this many exposures")
     a = p.parse_args()
-    rows = list(csv.DictReader(open(f"{HERE}/data/galaxies.csv")))
+    rows = [r for t in ("galaxies", "probable") for r in csv.DictReader(open(f"{HERE}/data/{t}.csv"))]
     sep = [np.hypot((float(r["ra_deg"]) - a.ra) * np.cos(np.radians(a.dec)), float(r["dec_deg"]) - a.dec) * 3600 for r in rows]
     g = rows[int(np.argmin(sep))]
     if min(sep) > 30:
