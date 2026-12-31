@@ -24,6 +24,8 @@ Wavelengths are in vacuum. Fluxes are in 10⁻¹⁷ erg s⁻¹ cm⁻².
 | `line_width_kms` | Width (Gaussian σ) of the main line, including DESI's own resolution of roughly 40 km/s. Empty where the main line is the [O II] doublet |
 | `flux_…`, `err_…` | Fluxes of [O II] 3727+3730, Hβ, [O III] 5008, Hα and [N II] 6585 at the galaxy's redshift and line width, after `flux_correction`. Blended lines were fitted together. Empty: outside the spectrum or masked |
 | `sfr_msun_per_yr`, `sfr_from` | Star-formation rate from Hα (above 5σ), or else from Hβ × 2.86 (above 4σ): 5.37 × 10⁻⁴² L(Hα), Planck 2018 cosmology. No correction for dust or for light missing the fiber, so a lower limit |
+| `oiii_oii_lower_limit` | Lower limit on [O III] 5008 / [O II]: the [O III] flux over the [O II] flux raised by twice its error (negative [O II] counted as zero). Given where [O III] is above 8σ and [O II] is covered |
+| `high_ionization` | `yes` where that lower limit is above 4 |
 | `note` | Remarks from inspection |
 
 `Ha`, `Hb`, `Hg` are Hα, Hβ, Hγ; `OII`, `OIII4959`, `OIII5007`, `SII` are the forbidden lines of oxygen and sulfur, named by their wavelengths in air.

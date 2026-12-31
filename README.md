@@ -79,7 +79,7 @@ Most of these galaxies are alike: small, with narrow lines that DESI does not re
 | 111.040113, +54.822100 | 0.872 | The most luminous in [O III] (10⁴²·³ erg/s), with lines about 160 km/s wide |
 | 8.710348, +41.094504 | 0.377 | Lies 1.5° from the center of M31, behind its outer halo, and is one of the few with clear [N II] |
 
-Galaxies with [O III]/[O II] far above the usual are studied as nearby counterparts of the first galaxies. In 17 of this list the ratio is above 5 with 95% confidence.
+Galaxies with [O III]/[O II] far above the usual are studied as nearby counterparts of the first galaxies. The column `high_ionization` marks 44 of them: the ratio is above 4 even when [O II] is raised by twice its error, and in 35 of the 44 [O II] is not detected at all. Added together, their spectra show the faint [O III] 4364 line at 5 times the noise. That line measures the gas temperature, about 17,000 K (15,000 to 20,000), and with it the oxygen abundance: 12 + log(O/H) = 7.74 (7.61 to 7.91), about a ninth of the Sun's. No correction for dust was made. Neither He II 4687 nor [Ne V] 3427, which need harder radiation than young stars usually give, appears in these 44 or in any other galaxy of the list.
 
 ## What is and is not new
 
@@ -103,6 +103,7 @@ What this list adds is size and range: more sky fibers, including those observed
 
 ## Changes
 
+- **1.2, 31 December 2026.** Added the columns `oiii_oii_lower_limit` and `high_ionization`, and the paragraph on those galaxies. No entries added or removed.
 - **1.1, 31 December 2026.** Two entries removed (131.453699 +14.647475 and 61.324867 −9.073477, listed at redshift 0.03). On inspection their spectra show broad features in one of DESI's three cameras only, not emission lines. One more is marked doubtful in the `note` column. The 1% estimate above does not cover errors of this kind, and a few more may remain. Added: line fluxes, line widths, star-formation rates, and the comparison with Euclid and other catalogs.
 - **1.0, 31 December 2026.** First release, 1,177 entries.
 
