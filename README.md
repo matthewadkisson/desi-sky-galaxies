@@ -2,7 +2,7 @@
 
 [![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](LICENSE)
 
-**1,177 galaxies found in the "blank sky" spectra of the Dark Energy Spectroscopic Instrument (DESI), Data Release 1, with a tool to check each one yourself.**
+**1,175 galaxies found in the "blank sky" spectra of the Dark Energy Spectroscopic Instrument (DESI), Data Release 1, with a tool to check each one yourself.**
 
 DESI points some of its 5,000 optical fibers at empty sky, to measure the glow of the night that has to be subtracted from everything else. Now and then a faint galaxy happens to sit under one of those fibers. Its starlight is usually too weak to see, but its gas shines in a few narrow lines that stand out clearly, and their wavelengths give its distance.
 
@@ -10,7 +10,7 @@ DESI points some of its 5,000 optical fibers at empty sky, to measure the glow o
 *A galaxy at redshift 0.368, at a position where the Legacy Surveys list nothing within 10 arcsec. Five of its lines appear exactly where one redshift puts them.*
 
 ![Average](figures/average_spectrum.png)
-*The average of all 1,177 spectra, each shifted to its own redshift; the strongest lines run off the top. Lines in gray were used to find the redshifts. Those in red were not, yet they appear where they should: [Ne III] at 10 times the noise, Hδ at 7, [N II] and He I at 5. With the redshifts shuffled among the galaxies, every one of them disappears.*
+*The average of all 1,175 spectra, each shifted to its own redshift; the strongest lines run off the top. Lines in gray were used to find the redshifts. Those in red were not, yet they appear where they should: [Ne III] at 10 times the noise, Hδ at 7, [N II] and He I at 5. With the redshifts shuffled among the galaxies, every one of them disappears.*
 
 ## Check one yourself
 
@@ -37,9 +37,10 @@ We searched about 3.3 million sky-fiber spectra for emission lines. A line enter
 
 | Test | Result |
 |---|---|
-| Same rule with the companion lines looked for at 40 wrong offsets | About 11 of the 1,177 should be chance matches (1%) |
+| Same rule with the companion lines looked for at 40 wrong offsets | About 11 of the 1,175 should be chance matches (1%) |
 | [O III] 4960/5008 flux ratio, fixed by atomic physics at 0.336 | 0.3354 ± 0.0022 from 919 galaxies, with no more scatter than the noise explains |
 | Lines missing from other exposures of the same spot | 4 found, removed |
+| Looking at spectra that stood out | 2 found that were not emission lines, removed (see Changes) |
 | Comparison with an independent search (below) | All 23 of its galaxies found; 20 are in this list |
 
 **What to be careful about**
@@ -56,7 +57,7 @@ Mostly yes as faint dots in the deepest images, and almost never with a measured
 
 | Checked against | Result |
 |---|---|
-| Legacy Surveys (DR10; DR9 in the north), the imaging DESI chose its targets from | 902 of 1,177 have no source within 1.5 arcsec |
+| Legacy Surveys (DR10; DR9 in the north), the imaging DESI chose its targets from | 900 of 1,175 have no source within 1.5 arcsec |
 | Euclid DR1, much deeper, covering 28 of the positions | **All 28 have a source within 1.1 arcsec** (26 within 1.0, where about 3 would be chance), at magnitudes 24.3 to 26.1. The Legacy Surveys show 27 of these 28 as empty |
 | Hubble Source Catalog, covering 4 | 2 have a source within 1 arcsec |
 | NED and SIMBAD | An object within 1.5 arcsec for 23, about what chance gives (18 at positions moved by 60 arcsec) |
@@ -66,13 +67,27 @@ So these galaxies are not invisible. Where a deep enough survey has looked, it f
 
 DESI picks sky positions because the Legacy Surveys show nothing there, so the first row is expected and is no sign of anything unusual.
 
+## A few that stand out
+
+Most of these galaxies are alike: small, with narrow lines that DESI does not resolve, weak nitrogen (detected in 9 of the 325 where it could be measured), little dust (Hα/Hβ has a median of 2.8) and no sign of an active nucleus. No two are close enough to be neighbors.
+
+| RA, Dec (degrees) | Redshift | |
+|---|---|---|
+| 120.691882, +33.678912 | 0.834 | The best spectrum: [O III] 5008 at 81 times the noise, with Hβ, Hγ and [Ne III]. [O III]/[O II] is 12 ± 2, where the median of the list is 1.4. Nothing is listed at its position in the Legacy Surveys |
+| 144.826442, +63.458595 | 1.191 | The most distant, with a resolved [O II] doublet, [Ne III] and Hγ |
+| 141.021356, +65.512661 | 0.137 | The faintest: Hα gives 0.007 solar masses of new stars per year, and its Euclid magnitude of 25.1 means an absolute magnitude near −14 |
+| 111.040113, +54.822100 | 0.872 | The most luminous in [O III] (10⁴²·³ erg/s), with lines about 160 km/s wide |
+| 8.710348, +41.094504 | 0.377 | Lies 1.5° from the center of M31, behind its outer halo, and is one of the few with clear [N II] |
+
+Galaxies with [O III]/[O II] far above the usual are studied as nearby counterparts of the first galaxies. In 17 of this list the ratio is above 5 with 95% confidence.
+
 ## What is and is not new
 
 **Finding galaxies in DESI's sky fibers was done first by Brian Jordan**, whose [23 emission-line galaxies](https://doi.org/10.5281/zenodo.25664825) (December 2026) come from sky fibers observed more than once. We learned of that work after our search of the main survey and before our search of the survey-validation data. The search found all 23. Three of them (EFM2-005, EFM3-008 and EFM3-009) are not in this list because they failed one of the stricter checks above. That says more about our checks than about those galaxies. The column `in_jordan_2026` marks the other 20. The brightness correction described in [`data/README.md`](data/README.md) also follows a problem he pointed out.
 
 Large surveys without preselected targets, such as [HETDEX](https://arxiv.org/abs/2606.04208), find far more galaxies of this kind by design. Galaxies hidden behind other DESI targets have been searched for too, for example [distant Lyα emitters](https://arxiv.org/abs/2605.12503).
 
-What this list adds is size and range: more sky fibers, including those observed only once, and redshifts from 0.03 to 1.19.
+What this list adds is size and range: more sky fibers, including those observed only once, and redshifts from 0.06 to 1.19.
 
 ## Files
 
@@ -81,6 +96,11 @@ What this list adds is size and range: more sky fibers, including those observed
 | `data/galaxies.csv` | One row per galaxy |
 | `data/README.md` | What every column means |
 | `check_galaxy.py` | Check a galaxy against DESI's public files |
+
+## Changes
+
+- **1.1, 31 December 2026.** Two entries removed (131.453699 +14.647475 and 61.324867 −9.073477, listed at redshift 0.03). On inspection their spectra show broad features in one of DESI's three cameras only, not emission lines. One more is marked doubtful in the `note` column. The 1% estimate above does not cover errors of this kind, and a few more may remain. Added: line fluxes, line widths, star-formation rates, and the comparison with Euclid and other catalogs.
+- **1.0, 31 December 2026.** First release, 1,177 entries.
 
 ## Status
 
