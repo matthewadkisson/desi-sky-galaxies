@@ -1,0 +1,99 @@
+# Galaxies DESI wasn't looking for
+
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](LICENSE)
+
+**1,177 galaxies found in the "blank sky" spectra of the Dark Energy Spectroscopic Instrument (DESI), Data Release 1, with a tool to check each one yourself.**
+
+DESI points some of its 5,000 optical fibers at empty sky, to measure the glow of the night that has to be subtracted from everything else. Now and then a faint galaxy happens to sit under one of those fibers. Its starlight is usually too weak to see, but its gas shines in a few narrow lines that stand out clearly, and their wavelengths give its distance.
+
+![Example](figures/example.png)
+*A galaxy at redshift 0.368, at a position where the Legacy Surveys list nothing within 10 arcsec. Five of its lines appear exactly where one redshift puts them.*
+
+![Average](figures/average_spectrum.png)
+*The average of all 1,177 spectra, each shifted to its own redshift; the strongest lines run off the top. Lines in gray were used to find the redshifts. Those in red were not, yet they appear where they should: [Ne III] at 10 times the noise, Hδ at 7, [N II] and He I at 5. With the redshifts shuffled among the galaxies, every one of them disappears.*
+
+## Check one yourself
+
+```
+pip install -r requirements.txt
+python check_galaxy.py 28.557525 25.543260              # position in degrees; downloads about 30 MB per exposure
+python check_galaxy.py 28.557525 25.543260 --shift 40   # the same lines looked for 40 Å off: finds nothing
+```
+
+It works from DESI's public single-exposure spectra. Any position in [`data/galaxies.csv`](data/galaxies.csv) will do.
+
+## How they were found
+
+We searched about 3.3 million sky-fiber spectra for emission lines. A line enters the list if
+
+1. it stands at least 6 times above the noise, which is measured in each file from the sky fibers themselves;
+2. in the raw detector image it follows the light profile of its fiber, as real light does and most cosmic rays do not;
+3. other lines appear at the wavelengths one redshift predicts, more convincingly than in at least 299 of 300 trials with those wavelengths moved;
+4. it is present in the single exposures.
+
+![Overview](figures/overview.png)
+
+## How reliable the list is
+
+| Test | Result |
+|---|---|
+| Same rule with the companion lines looked for at 40 wrong offsets | About 11 of the 1,177 should be chance matches (1%) |
+| [O III] 4960/5008 flux ratio, fixed by atomic physics at 0.336 | 0.3354 ± 0.0022 from 919 galaxies, with no more scatter than the noise explains |
+| Lines missing from other exposures of the same spot | 4 found, removed |
+| Comparison with an independent search (below) | All 23 of its galaxies found; 20 are in this list |
+
+**What to be careful about**
+
+- 736 of the galaxies were seen in one exposure only.
+- The 1% covers chance matches between a line and its companions. Rarer problems, such as faint leaks from a bright neighboring fiber, were checked but are harder to put a number on.
+- The list is not complete, and the share of galaxies missed was not measured. Do not use it for number densities.
+- Galaxies with a single visible line are left out, though many more of those are probably real.
+- Brightnesses assume the galaxy is centered under the fiber. It rarely is, so true values are higher.
+
+## Have they been seen before?
+
+Mostly yes as faint dots in the deepest images, and almost never with a measured distance.
+
+| Checked against | Result |
+|---|---|
+| Legacy Surveys (DR10; DR9 in the north), the imaging DESI chose its targets from | 902 of 1,177 have no source within 1.5 arcsec |
+| Euclid DR1, much deeper, covering 28 of the positions | **All 28 have a source within 1.1 arcsec** (26 within 1.0, where about 3 would be chance), at magnitudes 24.3 to 26.1. The Legacy Surveys show 27 of these 28 as empty |
+| Hubble Source Catalog, covering 4 | 2 have a source within 1 arcsec |
+| NED and SIMBAD | An object within 1.5 arcsec for 23, about what chance gives (18 at positions moved by 60 arcsec) |
+| Redshifts in NED, SIMBAD and SDSS spectra | One spectrum, from SDSS/eBOSS: 0.87428, and ours is 0.87428. One photometric estimate: 0.844 against our 0.875 |
+
+So these galaxies are not invisible. Where a deep enough survey has looked, it finds them, and as Euclid covers more sky it should show nearly all of them. What the list adds is their redshifts: for all but one, we found no earlier spectroscopic redshift. Catalogs that these databases do not include were not checked.
+
+DESI picks sky positions because the Legacy Surveys show nothing there, so the first row is expected and is no sign of anything unusual.
+
+## What is and is not new
+
+**Finding galaxies in DESI's sky fibers was done first by Brian Jordan**, whose [23 emission-line galaxies](https://doi.org/10.5281/zenodo.25664825) (December 2026) come from sky fibers observed more than once. We learned of that work after our search of the main survey and before our search of the survey-validation data. The search found all 23. Three of them (EFM2-005, EFM3-008 and EFM3-009) are not in this list because they failed one of the stricter checks above. That says more about our checks than about those galaxies. The column `in_jordan_2026` marks the other 20. The brightness correction described in [`data/README.md`](data/README.md) also follows a problem he pointed out.
+
+Large surveys without preselected targets, such as [HETDEX](https://arxiv.org/abs/2606.04208), find far more galaxies of this kind by design. Galaxies hidden behind other DESI targets have been searched for too, for example [distant Lyα emitters](https://arxiv.org/abs/2605.12503).
+
+What this list adds is size and range: more sky fibers, including those observed only once, and redshifts from 0.03 to 1.19.
+
+## Files
+
+| | |
+|---|---|
+| `data/galaxies.csv` | One row per galaxy |
+| `data/README.md` | What every column means |
+| `check_galaxy.py` | Check a galaxy against DESI's public files |
+
+## Status
+
+This is an independent analysis of public data. It has not been peer reviewed, and it is not a product of the DESI collaboration. Corrections are welcome.
+
+The same spectra also contain meteors: see [desi-meteors](https://github.com/matthewadkisson/desi-meteors).
+
+## License and credit
+
+The code, tables, figures and text here are under the [MIT + No Capture License, MITNC-1.1](LICENSE). It gives everyone the freedoms of the MIT license, including commercial use, except AI companies that train on public work and then either restrict what research their public models will help with while keeping an unrestricted one, or reserve their best models for selected partners. You may use AI tools on this material for your own purposes. This is a source-available license, not an open-source one by the OSI definition.
+
+The DESI spectra themselves are not covered by it. They are public under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for anyone. The tables here are measurements made from them.
+
+Please also cite the data release: DESI Collaboration et al. 2026, *Data Release 1 of the Dark Energy Spectroscopic Instrument*, AJ 171, 285 ([arXiv:2503.14745](https://arxiv.org/abs/2503.14745)).
+
+> This research used data obtained with the Dark Energy Spectroscopic Instrument (DESI). DESI construction and operations is managed by the Lawrence Berkeley National Laboratory. This material is based upon work supported by the U.S. Department of Energy, Office of Science, Office of High-Energy Physics, under Contract No. DE–AC02–05CH11231, and by the National Energy Research Scientific Computing Center, a DOE Office of Science User Facility under the same contract. Additional support for DESI was provided by the U.S. National Science Foundation (NSF), Division of Astronomical Sciences under Contract No. AST-0950945 to the NSF’s National Optical-Infrared Astronomy Research Laboratory; the Science and Technology Facilities Council of the United Kingdom; the Gordon and Betty Moore Foundation; the Heising-Simons Foundation; the French Alternative Energies and Atomic Energy Commission (CEA); the National Council of Humanities, Science and Technology of Mexico (CONAHCYT); the Ministry of Science and Innovation of Spain (MICINN), and by the DESI Member Institutions: www.desi.lbl.gov/collaborating-institutions. The DESI collaboration is honored to be permitted to conduct scientific research on I’oligam Du’ag (Kitt Peak), a mountain with particular significance to the Tohono O’odham Nation. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the U.S. National Science Foundation, the U.S. Department of Energy, or any of the listed funding agencies.

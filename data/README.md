@@ -1,0 +1,37 @@
+# Columns of galaxies.csv
+
+Wavelengths are in vacuum. Fluxes are in 10⁻¹⁷ erg s⁻¹ cm⁻².
+
+| Column | Meaning |
+|---|---|
+| `ra_deg`, `dec_deg` | Position of the fiber, J2000. The galaxy can be up to about an arcsecond away |
+| `redshift` | From the main line, heliocentric as in DESI's spectra |
+| `main_line`, `main_wavelength` | The strongest line found, and where it was observed (Å) |
+| `snr` | Signal-to-noise of the main line in the search |
+| `line_flux`, `line_flux_err` | Flux of the main line, after `flux_correction` |
+| `flux_correction` | Factor already applied to DESI's flux; see below |
+| `companions` | Other lines detected above 3σ at the same redshift, in the coadded spectrum |
+| `evidence` | Combined strength (Δχ²) of the companion lines. Above 16 is required; higher is safer |
+| `exposures` | Number of exposures of this fiber position in the coadded spectrum |
+| `survey`, `program` | `main`, or survey validation (`sv1`, `sv2`, `sv3`), and DESI's observing program |
+| `exposure_list` | night/exposure/fiber of every exposure |
+| `targetid` | DESI's identifier for the sky position |
+| `legacy_dr10_sep_arcsec`, `legacy_dr10_rmag` | Nearest source in the Legacy Surveys within 10 arcsec, and its r magnitude (not corrected for dust). Empty: none, or, for a few, outside the imaging |
+| `nearest_same_z_desi_target_arcsec` | Nearest DESI target with the same redshift, if one lies within 60 arcsec |
+| `in_jordan_2026` | Name in Brian Jordan's list, [10.5281/zenodo.25664825](https://doi.org/10.5281/zenodo.25664825) |
+| `euclid_dr1_sep_arcsec`, `euclid_dr1_vis_mag` | Nearest Euclid DR1 source within 1.5 arcsec and its VIS magnitude. Empty: Euclid DR1 does not cover the position. `none`: covered, no source |
+| `other_redshift`, `other_redshift_source` | A redshift published for a source within 3 arcsec, from SDSS spectra, NED or SIMBAD |
+
+`Ha`, `Hb`, `Hg` are Hα, Hβ, Hγ; `OII`, `OIII4959`, `OIII5007`, `SII` are the forbidden lines of oxygen and sulfur, named by their wavelengths in air.
+
+## The flux correction
+
+DESI scales each spectrum up to make good the light its target loses when the fiber sits off the target. For a galaxy that happens to be under the fiber, there was no such target, so the scaling is wrong. It is usually near 1, but was above 1.5 for 38% of these galaxies and exceeded 30 in the worst, mostly for fibers stuck in place. We divide by the fiber's own factor (`FLAT_TO_PSF_FLUX` in DESI's fluxcalib files) and multiply by the median of its petal. Jordan (2026) pointed out this problem.
+
+## What was left out
+
+From 1,447 galaxies that passed the line and raw-image checks: 207 from the backup program, whose sky positions were not checked against deep images and often fall on ordinary cataloged galaxies; 37 found twice; 19 whose line was not confirmed, or could not be measured, in the single exposures; 4 with a line in one exposure only; 3 at redshift zero, which is gas in the Milky Way.
+
+## License
+
+This table is under the [MITNC-1.1 license](../LICENSE) (`LicenseRef-MITNC-1.1`). It was measured from DESI Data Release 1, which is CC BY 4.0; see the main README for the credit it asks for.

@@ -1,0 +1,4 @@
+__pycache__/
+.venv/
+galaxy_*.png
+.DS_Store
