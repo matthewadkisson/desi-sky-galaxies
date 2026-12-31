@@ -98,7 +98,7 @@ Three checks that do not depend on how they were chosen:
 
 **How many are wrong.** For the [O III] kind, between 3% and 15%. Chance alone predicts about 13 of the 406 candidates; the [O III] 4960/5008 ratio of the sum, 0.287 ± 0.006 where atomic physics gives 0.336, suggests more. For the [O II] kind it has not been measured; a rough estimate from how often noise imitates a doublet is up to a third. Use the main list where a single wrong redshift matters.
 
-They passed the same single-exposure tests as the main list, and the same brightness correction is applied. 361 of the 440 have no Legacy Surveys source within 1.5 arcsec. They have not been compared with Euclid or other catalogs, and their individual spectra have not been inspected. `check_galaxy.py` works on them too.
+They passed the same single-exposure tests as the main list, and the same brightness correction is applied. 361 of the 440 have no Legacy Surveys source within 1.5 arcsec. Euclid DR1 covers 11 of the positions and has a source within 1.0 arcsec of 10 of them, where about 2 would be chance; nine of the ten are fainter than magnitude 25. The Legacy Surveys show a source at 2 of these 11. They have not been compared with other catalogs, and their individual spectra have not been inspected. `check_galaxy.py` works on them too.
 
 ## What is and is not new
 
@@ -123,6 +123,7 @@ What this list adds is size and range: more sky fibers, including those observed
 
 ## Changes
 
+- **1.4, 31 December 2026.** Euclid DR1 columns added to `data/probable.csv`.
 - **1.3, 31 December 2026.** Added `data/probable.csv`, 440 galaxies with weaker evidence, and the section describing it. The main list is unchanged.
 - **1.2, 31 December 2026.** Added the columns `oiii_oii_lower_limit` and `high_ionization`, and the paragraph on those galaxies. No entries added or removed.
 - **1.1, 31 December 2026.** Two entries removed (131.453699 +14.647475 and 61.324867 −9.073477, listed at redshift 0.03). On inspection their spectra show broad features in one of DESI's three cameras only, not emission lines. One more is marked doubtful in the `note` column. The 1% estimate above does not cover errors of this kind, and a few more may remain. Added: line fluxes, line widths, star-formation rates, and the comparison with Euclid and other catalogs.
