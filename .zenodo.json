@@ -1,0 +1,31 @@
+{
+  "title": "Galaxies found by chance in the blank-sky fibers of the Dark Energy Spectroscopic Instrument (DESI DR1)",
+  "upload_type": "dataset",
+  "creators": [
+    {
+      "name": "Adkisson, Matthew"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "description": "<p>1,175 emission-line galaxies found in the sky fibers of the Dark Energy Spectroscopic Instrument (DESI), Data Release 1: fibers pointed at positions chosen to be empty. Each has a redshift (0.06 to 1.19) from at least two emission lines, was checked against the raw detector images and the single exposures, and comes with line fluxes, a comparison with the Legacy Surveys, Euclid and other catalogs, and a tool that checks any of them from DESI's public files. About three quarters have no counterpart in the Legacy Surveys imaging. A second table gives 440 further galaxies with weaker evidence, including 62 at redshift 0.98 to 1.58.</p><p>Finding galaxies in DESI sky fibers was done first by Brian Jordan (doi:10.5281/zenodo.25664825). Not peer reviewed, and not a product of the DESI collaboration. Measured from DESI Data Release 1 (CC BY 4.0); the credit it asks for is in README.md.</p>",
+  "keywords": [
+    "galaxies",
+    "emission-line galaxies",
+    "spectroscopy",
+    "DESI",
+    "astronomy"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2503.14745",
+      "relation": "cites",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.5281/zenodo.25664825",
+      "relation": "cites",
+      "scheme": "doi"
+    }
+  ]
+}
