@@ -1,6 +1,7 @@
 # Galaxies DESI wasn't looking for
 
 [![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25851303.svg)](https://doi.org/10.5281/zenodo.25851303)
 
 **1,175 galaxies found in the "blank sky" spectra of the Dark Energy Spectroscopic Instrument (DESI), Data Release 1, with a tool to check each one yourself.**
 
@@ -129,6 +130,12 @@ What this list adds is size and range: more sky fibers, including those observed
 - **1.1, 31 December 2026.** Two entries removed (131.453699 +14.647475 and 61.324867 −9.073477, listed at redshift 0.03). On inspection their spectra show broad features in one of DESI's three cameras only, not emission lines. One more is marked doubtful in the `note` column. The 1% estimate above does not cover errors of this kind, and a few more may remain. Added: line fluxes, line widths, star-formation rates, and the comparison with Euclid and other catalogs.
 - **1.0, 31 December 2026.** First release, 1,177 entries.
 
+## How to cite
+
+> Adkisson, M. (2026). *Galaxies found by chance in the blank-sky fibers of the Dark Energy Spectroscopic Instrument (DESI DR1)*. Zenodo. https://doi.org/10.5281/zenodo.25851303
+
+This DOI always leads to the newest version. Version 1.4 is [10.5281/zenodo.25851304](https://doi.org/10.5281/zenodo.25851304).
+
 ## Status
 
 This is an independent analysis of public data. It has not been peer reviewed, and it is not a product of the DESI collaboration. Corrections are welcome.
@@ -138,6 +145,8 @@ The same spectra also contain meteors: see [desi-meteors](https://github.com/mat
 ## License and credit
 
 The code, tables, figures and text here are under the [MIT + No Capture License, MITNC-1.1](LICENSE). It gives everyone the freedoms of the MIT license, including commercial use, except AI companies that train on public work and then either restrict what research their public models will help with while keeping an unrestricted one, or reserve their best models for selected partners. You may use AI tools on this material for your own purposes. This is a source-available license, not an open-source one by the OSI definition.
+
+The copy archived on Zenodo is offered under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) instead.
 
 The DESI spectra themselves are not covered by it. They are public under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for anyone. The tables here are measurements made from them.
 
