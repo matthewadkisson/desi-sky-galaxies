@@ -141,7 +141,7 @@ What this list adds is size and range: more sky fibers, including those observed
 
 > Adkisson, M. (2026). *Galaxies found by chance in the blank-sky fibers of the Dark Energy Spectroscopic Instrument (DESI DR1)*. Zenodo. https://doi.org/10.5281/zenodo.25851303
 
-This DOI always leads to the newest version. Version 1.4 is [10.5281/zenodo.25851304](https://doi.org/10.5281/zenodo.25851304).
+This DOI always leads to the newest version. Version 1.5 is [10.5281/zenodo.25871471](https://doi.org/10.5281/zenodo.25871471); version 1.4 is [10.5281/zenodo.25851304](https://doi.org/10.5281/zenodo.25851304).
 
 ## Status
 
