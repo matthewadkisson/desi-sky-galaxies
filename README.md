@@ -3,7 +3,7 @@
 [![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](LICENSE)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25851303.svg)](https://doi.org/10.5281/zenodo.25851303)
 
-**1,175 galaxies found in the "blank sky" spectra of the Dark Energy Spectroscopic Instrument (DESI), Data Release 1, with a tool to check each one yourself.**
+**1,192 galaxies found in the "blank sky" spectra of the Dark Energy Spectroscopic Instrument (DESI), Data Release 1, with a tool to check each one yourself.**
 
 DESI points some of its 5,000 optical fibers at empty sky, to measure the glow of the night that has to be subtracted from everything else. Now and then a faint galaxy happens to sit under one of those fibers. Its starlight is usually too weak to see, but its gas shines in a few narrow lines that stand out clearly, and their wavelengths give its distance.
 
@@ -11,7 +11,7 @@ DESI points some of its 5,000 optical fibers at empty sky, to measure the glow o
 *A galaxy at redshift 0.368, at a position where the Legacy Surveys list nothing within 10 arcsec. Five of its lines appear exactly where one redshift puts them.*
 
 ![Average](figures/average_spectrum.png)
-*The average of all 1,175 spectra, each shifted to its own redshift; the strongest lines run off the top. Lines in gray were used to find the redshifts. Those in red were not, yet they appear where they should: [Ne III] at 10 times the noise, Hδ at 7, [N II] and He I at 5. With the redshifts shuffled among the galaxies, every one of them disappears.*
+*The average of the 1,175 spectra of version 1.4, each shifted to its own redshift; the strongest lines run off the top. Lines in gray were used to find the redshifts. Those in red were not, yet they appear where they should: [Ne III] at 10 times the noise, Hδ at 7, [N II] and He I at 5. With the redshifts shuffled among the galaxies, every one of them disappears.*
 
 ## Check one yourself
 
@@ -84,11 +84,11 @@ Galaxies with [O III]/[O II] far above the usual are studied as nearby counterpa
 
 ## A second, less certain list
 
-`data/probable.csv` holds 440 more galaxies that did not meet the standard above. They come from detections with one clear line, most of which are noise left by the sky subtraction: the same search on spectra turned upside down finds a similar number at most wavelengths. Two kinds can still be given a redshift.
+`data/probable.csv` holds 445 more galaxies that did not meet the standard above. They come from detections with one clear line, most of which are noise left by the sky subtraction: the same search on spectra turned upside down finds a similar number at most wavelengths. Two kinds can still be given a redshift.
 
 | | Number | Redshift | Why it is believed |
 |---|---|---|---|
-| Faint [O III] galaxies | 378 | 0.16 to 0.95 | The other lines are stronger where one redshift puts them than at 299 of 300 shifted wavelengths, but their combined weight is below what the main list requires |
+| Faint [O III] galaxies | 378 (+4 from the second pass below) | 0.16 to 0.95 | The other lines are stronger where one redshift puts them than at 299 of 300 shifted wavelengths, but their combined weight is below what the main list requires |
 | [O II] galaxies | 62 | 0.98 to 1.58 | The line is a resolved [O II] doublet, at wavelengths where [O III] has left DESI's range. The main list has three galaxies beyond redshift 1 |
 
 Three checks that do not depend on how they were chosen:
@@ -100,6 +100,12 @@ Three checks that do not depend on how they were chosen:
 **How many are wrong.** For the [O III] kind, between 3% and 15%. Chance alone predicts about 13 of the 406 candidates; the [O III] 4960/5008 ratio of the sum, 0.287 ± 0.006 where atomic physics gives 0.336, suggests more. For the [O II] kind it has not been measured; a rough estimate from how often noise imitates a doublet is up to a third. Use the main list where a single wrong redshift matters.
 
 They passed the same single-exposure tests as the main list, and the same brightness correction is applied. 361 of the 440 have no Legacy Surveys source within 1.5 arcsec. Euclid DR1 covers 11 of the positions and has a source within 1.0 arcsec of 10 of them, where about 2 would be chance; nine of the ten are fainter than magnitude 25. The Legacy Surveys show a source at 2 of these 11. They have not been compared with other catalogs, and their individual spectra have not been inspected. `check_galaxy.py` works on them too.
+
+## A second pass
+
+The search rejects any line with a flagged pixel next to it, because such lines are usually cosmic rays. Planting artificial galaxies in the spectra showed that this rule also costs about 30% of real galaxies, so every spectrum was searched again for those lines alone. Of 2,789 found, 78 passed the check against the raw detector images and 33 met the standard of the main list. Eleven of the 33 were already listed, all at the same redshift. The other 22 were inspected by eye: 17 are clear and were added to the main list (marked in the `note` column), and 5, whose lines are weak and sit among remnants of bright sky lines, were added to the second list. The rule was doing its job: almost everything it removes is not a galaxy.
+
+The numbers and figures in the sections above describe the 1,175 galaxies of version 1.4. The 17 added rows do not change them noticeably. They have not been compared with NED, SIMBAD or SDSS.
 
 ## What is and is not new
 
@@ -124,6 +130,7 @@ What this list adds is size and range: more sky fibers, including those observed
 
 ## Changes
 
+- **1.5, 1 January 2027.** 17 galaxies added to the main list and 5 to the second, from a second pass over the spectra (see "A second pass").
 - **1.4, 31 December 2026.** Euclid DR1 columns added to `data/probable.csv`.
 - **1.3, 31 December 2026.** Added `data/probable.csv`, 440 galaxies with weaker evidence, and the section describing it. The main list is unchanged.
 - **1.2, 31 December 2026.** Added the columns `oiii_oii_lower_limit` and `high_ionization`, and the paragraph on those galaxies. No entries added or removed.

@@ -48,7 +48,7 @@ The second, less certain list (see the main README). Columns with the same name 
 
 | Column | Meaning |
 |---|---|
-| `main_line` | `OIII5007`: a faint [O III] 5008 line whose companions support the redshift. `OII`: a resolved [O II] doublet beyond 7310 Å |
+| `main_line` | `OIII5007`: a faint [O III] 5008 line whose companions support the redshift. `OII`: a resolved [O II] doublet beyond 7310 Å. `Ha`: one row from the second pass |
 | `companion_p_value` | For `OIII5007` rows: the share of 300 shifted wavelengths at which the companion lines look as good as at the true ones, counting the true one (so 0.0033 is the smallest possible value). Rows up to 0.0066 are kept |
 | `oii_doublet_statistic` | χ² of a single line minus χ² of an [O II] doublet fitted to the main line. Above 12 for the `OII` rows; negative for a single narrow line |
 | `legacy_dr10_covered` | `no` where the position lies outside the Legacy Surveys imaging |
